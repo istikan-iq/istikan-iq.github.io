@@ -1,5 +1,5 @@
 /* الشبكة أول، والنسخة المحفوظة إذا ماكو نت */
-const V='ist-8245d13600',F=['./','index.html','app.js','cur.js','bank.js','net.js','config.js','manifest.webmanifest','font-ar.woff2','font-la.woff2','icon-192.png'];
+const V='ist-1cb7d765f2',F=['./','index.html','app.js','cur.js','bank.js','net.js','config.js','manifest.webmanifest','font-ar.woff2','font-la.woff2','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ist-')&&x!==V&&x!=='ist-blob').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;
