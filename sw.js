@@ -1,7 +1,7 @@
 /* الشبكة أول، والنسخة المحفوظة إذا ماكو نت */
-const V='ist-390748250f',F=['./','index.html','app.js','cur.js','bank.js','net.js','config.js','manifest.webmanifest','font-ar.woff2','font-la.woff2','icon-192.png'];
+const V='ist-3e953f7980',F=['./','index.html','app.js','cur.js','bank.js','wz.js','net.js','config.js','manifest.webmanifest','font-ar.woff2','font-la.woff2','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ist-')&&x!==V&&x!=='ist-blob').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ist-')&&x!==V&&x!=='ist-blob'&&x!=='ist-wz').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==location.origin)return;
  if(u.pathname.includes('/_blob/'))return e.respondWith(caches.open('ist-blob').then(c=>c.match(q.url)).then(r=>r||new Response('',{status:404})));
  const hit=()=>caches.open(V).then(c=>c.match(q,{ignoreSearch:true}).then(r=>r||(q.mode==='navigate'?c.match('index.html'):undefined)));
